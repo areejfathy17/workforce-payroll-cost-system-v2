@@ -114,16 +114,58 @@ flowchart LR
 The **Payroll review** page is a pre-payment checklist for the accountant: payment split, cash denominations, loans and deductions, workers with zero/negative net, and 9 reconciliation checks.
 
 ## Reports and outputs
-- Payroll register and payslips
-- Project cost allocation (department × cost center)
-- Accrual summary with reconciliation difference
-- Journal entry (debit / credit)
-- Bank, wallet and cash payment sheets and CSV exports (generic CSV; not a bank-specific file format)
-- Cash denominations sheet
-- Dashboards exported to PDF (one page each)
+
+**Project cost allocation:** labor cost per department and project
+![Project cost allocation](docs/screenshots/reports/03-project-cost-allocation.png)
+
+**Accrual matrix:** projects against departments, reconciled to payroll
+![Accrual matrix](docs/screenshots/reports/04-accrual-matrix.png)
+
+**Payslip:** printable slip for any worker and month
+![Payslip](docs/screenshots/reports/02-payslip.png)
+
+| Report | What it answers |
+|---|---|
+| [Payroll register](docs/screenshots/reports/01-payroll-register.png) | Days, overtime, bonus, penalties, loans and net pay per worker |
+| [Payslip](docs/screenshots/reports/02-payslip.png) | Printable slip for any worker and month |
+| [Project cost allocation](docs/screenshots/reports/03-project-cost-allocation.png) | Labor cost per department and project |
+| [Accrual matrix](docs/screenshots/reports/04-accrual-matrix.png) | Projects against departments, reconciled to payroll |
+| [Journal entry](docs/screenshots/reports/05-journal-entry.png) | Balanced debit and credit lines per cost center |
+| [Payment summary](docs/screenshots/reports/06-payment-summary.png) | Bank, wallet and cash totals against net pay |
+| [Bank transfer file](docs/screenshots/reports/07-bank-transfer-file.png) | Transfer list, exported to CSV (generic, not a bank-specific format) |
+| [Wallet file](docs/screenshots/reports/08-wallet-file.png) | Mobile wallet list, exported to CSV |
+| [Cash sheet](docs/screenshots/reports/09-cash-denominations.png) | Notes needed per worker and in total |
+| [Audit log](docs/screenshots/reports/10-audit-log.png) | Who changed what, and when |
+
+Dashboards export to PDF, one page each. Sample CSV and PDF files are in [`sample-data/exports/`](sample-data/exports).
+
+### Results on the sample data
+
+| Month | Workers | Net pay | Project cost | Overtime hours |
+|---|---:|---:|---:|---:|
+| 2026-02 | 120 | 256,042.48 | 260,550.81 | 448 |
+| 2026-03 | 120 | 257,266.61 | 260,324.99 | 417 |
+| 2026-04 | 118 | 254,821.24 | 256,504.61 | 704 |
+
+All nine reconciliation checks pass in all three months. The data is fictional.
 
 ## Data entry: Excel forms and the supervisor web form
-Screens: ![Forms](docs/screenshots/forms/forms-overview.png)
+
+### Web form for supervisors
+
+| Saved entry | Rejected entry |
+|---|---|
+| ![Saved entry](docs/screenshots/forms/web-01-attendance.png) | ![Rejected entry](docs/screenshots/forms/web-02-validation.png) |
+
+### Excel forms for the office
+
+| | |
+|---|---|
+| ![Worker](docs/screenshots/forms/excel-01-worker.png) Worker | ![Daily attendance](docs/screenshots/forms/excel-02-daily-attendance.png) Daily attendance |
+| ![Project](docs/screenshots/forms/excel-03-project.png) Project / cost center | ![Supervisor](docs/screenshots/forms/excel-04-supervisor.png) Supervisor |
+| ![Loan](docs/screenshots/forms/excel-05-loan.png) Loan with installments | ![Bonus and penalty](docs/screenshots/forms/excel-06-bonus-penalty.png) Bonus, penalty, deduction |
+
+All six are **one UserForm**. It reads its fields, lists and validation types from a table (`tbl_FormSpec`), so adding a field means adding a row.
 
 | Layer | Used by | Technology |
 |---|---|---|
@@ -155,7 +197,7 @@ Measures include: Net Pay, Earned Wages, OT Hours / OT Value, Bonus, Penalties, 
 ├── sample-data/               generated sample data and exports
 ├── tests/                     Apps Script tests (run: node --test)
 └── docs/
-    ├── screenshots/           dashboard/, forms/ and data-model.png
+    ├── screenshots/           dashboard/, forms/, reports/ and data-model.png
     └── user-guide.md
 ```
 
