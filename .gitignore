@@ -1,0 +1,6 @@
+# Private links, exports and temp files
+links.csv
+workbook/Exports/
+~$*
+*.tmp
+Thumbs.db

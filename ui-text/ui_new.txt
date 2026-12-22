@@ -1,0 +1,30 @@
+navDash|لوحة التحكم
+dashTitle|لوحة التحكم — الرواتب والتكاليف
+dashSub|ملخص الشهر المختار — اختاري الشهر والقسم من الخانتين على الشمال
+lblMonthSel|الشهر
+lblDeptSel|القسم
+lblAll|الكل
+kpiNet|صافي الرواتب
+kpiWorkers|العمال
+kpiAvg|متوسط العامل
+kpiWorkDays|أيام العمل الفعلي
+kpiWorkDaysSub|على المشاريع فقط
+kpiOT|ساعات الإضافي
+kpiOTSub|قيمتها ضمن صافي الرواتب
+kpiUnpaid|أيام غير مدفوعة
+kpiUnpaidSub|غياب وإجازة سنوية واستقالة وأيام بدون إدخال
+chDept|صافي الرواتب حسب القسم
+chShare|توزيع التكلفة على الأقسام
+chTop|أعلى 5 مشاريع (أيام عمل)
+chDaily|عدد العمال العاملين يوميًا
+homeTitle|نظام إدارة العمالة وتكاليف المشاريع
+homeSub|بيانات تجريبية
+homeKpiWorkers|العمال النشطين
+homeKpiNet|صافي رواتب الشهر
+homeKpiRej|سطور مرفوضة
+homeKpiProj|مشاريع نشطة
+homeSubW|عدد الأقسام:
+homeSubRej|من آخر استيراد
+homeSubProj|مراكز تكلفة
+statusOpen|مسودة (الشهر مفتوح)
+msgDesignDone|تم تطبيق التصميم الجديد

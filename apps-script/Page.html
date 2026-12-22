@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><base target="_top"><meta charset="utf-8">
+<style>
+body{font-family:Segoe UI,Tahoma,Arial;margin:0;background:#f1f5f9;color:#0f172a}
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 4px #0001;margin-bottom:14px}
+h2{margin:0 0 4px;color:#1f3a5f}.sub{color:#64748b;font-size:13px;margin-bottom:8px}
+label{display:block;margin-top:12px;font-weight:600;font-size:13px}
+input,select{width:100%;box-sizing:border-box;padding:10px;margin-top:4px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
+input:disabled,select:disabled{background:#f1f5f9;color:#94a3b8}
+button.main{width:100%;background:#0f766e;color:#fff;border:0;border-radius:8px;padding:12px;font-size:16px;font-weight:700;margin-top:16px;cursor:pointer}
+#msg{margin-top:10px;font-size:14px;min-height:18px}.ok{color:#047857}.bad{color:#b91c1c}
+#hint{font-size:12px;color:#475569;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #e2e8f0;padding:6px 4px;text-align:right}
+.x{color:#b91c1c;cursor:pointer;background:none;border:0;font-size:13px}
+</style></head><body><div class="wrap">
+<div class="card"><h2>إدخال الحضور</h2><div class="sub" id="who">جاري التحميل...</div>
+<label>التاريخ</label><input type="date" id="d">
+<label>العامل</label><select id="w"></select>
+<label>الحالة</label><select id="s"></select>
+<div id="hint"></div>
+<label>المشروع (لو مختلف عن الافتراضي)</label><select id="p"></select>
+<label>ساعات الإضافي (0 إلى 6)</label><input type="number" id="o" min="0" max="6" step="0.5">
+<button class="main" id="b" onclick="save()">حفظ</button><div id="msg"></div></div>
+<div class="card"><h2 style="font-size:16px">آخر تسجيلاتي</h2><table id="t"></table></div>
+</div>
+<script>
+var K='<?= key ?>',S;
+function $(i){return document.getElementById(i)}function v(i){return $(i).value}
+function fill(el,items,blank){el.innerHTML=(blank?'<option value=""></option>':'')+items.map(function(i){return '<option value="'+i.v+'">'+i.t+'</option>'}).join('')}
+function sync(){var on=v('s')==='عمل';$('p').disabled=!on;$('o').disabled=!on;if(!on){$('p').value='';$('o').value=''}
+ var wk=S.workers.filter(function(x){return x.code===v('w')})[0];
+ $('hint').textContent=(wk?'المشروع الافتراضي للعامل: '+wk.proj+'. ':'')+(on?'غيّر المشروع أو أضف إضافي لو لزم، وإلا اتركهما فارغين.':'المشروع والإضافي مع حالة "عمل" فقط.')}
+google.script.run.withFailureHandler(function(){$('who').textContent='الرابط غير صالح'}).withSuccessHandler(function(s){S=s;
+ $('who').textContent=s.sup.name+' - شهر '+s.month;
+ var y=+s.month.slice(0,4),mo=+s.month.slice(5);$('d').min=s.month+'-01';$('d').max=s.month+'-'+new Date(y,mo,0).getDate();$('d').value=$('d').min;
+ fill($('w'),s.workers.map(function(w){return{v:w.code,t:w.code+' - '+w.name}}));
+ fill($('s'),s.statuses.map(function(x){return{v:x,t:x}}));$('s').value='غياب';
+ fill($('p'),s.projects.map(function(x){return{v:x.code,t:x.code+' - '+x.name}}),true);
+ $('s').onchange=sync;$('w').onchange=sync;sync();list()}).getSetup(K);
+function list(){google.script.run.withSuccessHandler(function(r){$('t').innerHTML='<tr><th>التاريخ</th><th>العامل</th><th>الحالة</th><th></th></tr>'+r.map(function(x){return '<tr><td>'+x.date+'</td><td>'+x.code+'</td><td>'+x.status+(x.proj?' / '+x.proj:'')+(x.ot?' +'+x.ot+'س':'')+'</td><td><button class="x" onclick="del('+x.row+')">حذف</button></td></tr>'}).join('')}).lastEntries(K)}
+function save(){$('b').disabled=true;var e={date:v('d'),code:v('w'),status:v('s'),proj:v('p'),ot:v('o')};
+ google.script.run.withFailureHandler(function(x){$('b').disabled=false;$('msg').textContent='خطأ: '+x.message;$('msg').className='bad'}).withSuccessHandler(function(r){$('b').disabled=false;$('msg').textContent=r.msg;$('msg').className=r.ok?'ok':'bad';if(r.ok)list()}).submitEntry(K,e)}
+function del(r){if(confirm('تأكيد الحذف؟'))google.script.run.withSuccessHandler(list).deleteEntry(K,r)}
+</script></body></html>

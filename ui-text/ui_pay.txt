@@ -1,0 +1,34 @@
+shPaySum|ملخص الدفع
+shBank|ملف البنك
+shWallet|ملف فودافون
+shCash|كاش وفئات
+navPay|تجهيز ملفات الدفع
+navPayExport|تصدير ملفات الدفع (CSV)
+tPaySum|ملخص الدفع: بنك وفودافون وكاش ومطابقة مع كشف الرواتب
+tBank|ملف التحويل البنكي
+tWallet|ملف محافظ فودافون
+tCash|كشف الكاش وفئات النقود لكل عامل
+hItem|البند
+hCount|العدد
+hAmount|المبلغ
+hCodeW|كود العامل
+hName|الاسم
+hNameEn|الاسم بالإنجليزي
+hIdNo|رقم الهوية
+hAcctNo|رقم الحساب
+hWalletNo|رقم المحفظة
+hNote|ملاحظة
+hFrac|الكسور
+pmBank|بنك
+pmWallet|محفظة
+pmCash|نقدي
+itemNonPos|صافي صفر أو أقل (لا يُصرف)
+itemTotal|الإجمالي الموزع
+itemPayNet|صافي كشف الرواتب
+itemDiff|الفرق (لازم يكون صفر)
+itemNotes|فئة
+noteNoAcct|رقم الحساب ناقص
+noteNoWallet|رقم المحفظة ناقص
+msgPaySetup|تم تجهيز شاشات الدفع
+msgPayDone|تم تجهيز ملفات الدفع لشهر 
+msgExported|تم تصدير الملفات إلى المجلد: 
